@@ -23,32 +23,30 @@ API 探针不再单独占首页卡片，从首页顶栏的 API 状态入口打�
 ```bash
 npm install
 npm run dev      # 本地开发（根路径 /）
-npm run build    # 生产构建（base 为 /tools/）
+npm run build    # 生产构建（base 为 /）
 npm run preview  # 预览生产构建
 npm test         # 逻辑单测（node --test）+ 组件测试（Vitest + jsdom）
 npm run lint     # ESLint（flat config）
 npm run format   # Prettier 格式化
 ```
 
-Node 20.19+ 或 22.13+（见 `package.json` 的 `engines`）。
+Node 20.19+ 或 22.13+（见`package.json`的`engines`）。
 
 ### 目录约定
 
 - `src/views/` — 路由页面，一个应用一个文件
 - `src/views/space/` — Space Now 融合应用：外壳、概览与各标签面板；非概览标签按需异步加载（Leaflet 只在地图标签下载）
-- `src/copy/` — 各页面的中英文案表，视图里 `import copy from '../copy/<name>.js'` 后交给 `useT(copy)`
-- `src/lib/` — 无框架依赖的纯逻辑，便于直接单测（`tests/` 里的用例只依赖这一层）
-- `src/components/ui/` — 本地 UI 组件库（页面外壳、按钮、表单、卡片、标签页、弹窗、加载/错误/空状态等），全部页面从这里取组件，统一出口为 `index.js`
-- `src/components/` — 共享组件（`AppHeader` / `AppFooter`；`space/` 下是 Space Now 的专用卡片）
+- `src/copy/` — 各页面的中英文案表，视图里`import copy from '../copy/<name>.js'`后交给`useT(copy)`
+- `src/lib/` — 无框架依赖的纯逻辑，便于直接单测（`tests/`里的用例只依赖这一层）
+- `src/components/ui/` — 本地 UI 组件库（页面外壳、按钮、表单、卡片、标签页、弹窗、加载/错误/空状态等），全部页面从这里取组件，统一出口为`index.js`
+- `src/components/` — 共享组件（`AppHeader`/`AppFooter`；`space/`下是 Space Now 的专用卡片）
 - `src/styles/shared.css` — 设计 token、基础重置、滚动条与组件库共用的 spinner 动效
-- `src/styles/space.css` — Space Now 卡片内容的通用排版（仍作用在 `.space-now` 下）
+- `src/styles/space.css` — Space Now 卡片内容的通用排版（仍作用在`.space-now`下）
 - `tests/` — 纯逻辑单测（Node test runner）
 - `ui-tests/` — Vue 组件测试（Vitest + @vue/test-utils）
 
-融合应用（Space Now / Repo Lens / Food & Drinks / Time & Leave）把多个子页面作为标签展示，
-子页面自身不再带全屏外壳：外壳只由融合页面提供，子页面只负责内容区。
+融合应用（Space Now / Repo Lens / Food & Drinks / Time & Leave）把多个子页面作为标签展示，子页面自身不再带全屏外壳：外壳只由融合页面提供，子页面只负责内容区。
 
 ## 测试与 CI
 
-`.github/workflows/deploy.yml` 先跑 `npm test`，通过后才构建并部署到 `gh-pages`；
-PR 只跑测试，不部署。`githubAPI` 的限流 / 404 / 202 分支有专门用例覆盖 —— 这段逻辑历史上回归过两次。
+`.github/workflows/deploy.yml`先跑`npm test`，通过后才构建并部署到`gh-pages`；PR 只跑测试，不部署。`githubAPI`的限流 / 404 / 202 分支有专门用例覆盖 —— 这段逻辑历史上回归过两次。
