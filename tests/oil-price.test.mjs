@@ -90,8 +90,14 @@ test('接口返回 4030 额度用完时，北京返回 quota-exceeded广东用�
   const guangdong = await fetchOilPrice('广东', quota)
   assert.equal(guangdong.ok, true)
   assert.equal(guangdong.source, 'fallback')
+  const httpQuota = await fetchOilPrice('北京', async () => ({
+    ok: false,
+    status: 403,
+    json: async () => ({ code: 4030, msg: 'quota exceeded', data: { limit_daily: 5, used: 14, need_key: 1 } }),
+  }))
+  assert.equal(httpQuota.ok, false)
+  assert.equal(httpQuota.error, 'quota-exceeded')
 })
-
 test('加油费用计算：按升数算金额、按金额算升数', () => {
   assert.equal(calculateFuelCost(8.04, 40), 321.6)
   assert.equal(calculateFuelLiters(8.04, 321.6), 40)

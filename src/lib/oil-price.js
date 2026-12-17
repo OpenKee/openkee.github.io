@@ -101,9 +101,9 @@ export function getFallbackOilPrice(province) {
 export async function fetchOilPrice(province, fetchImpl = fetch) {
   try {
     const response = await fetchImpl(buildOilPriceUrl(province))
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
     const json = await response.json()
     if (json.code === 4030) throw new Error('quota-exceeded')
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
     const parsed = parseOilPriceResponse(json, province)
     if (!parsed) throw new Error('invalid response')
     return { ok: true, data: parsed, source: 'live' }
