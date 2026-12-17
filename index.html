@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenKee Tools — API Utilities</title>
+    <meta name="description" content="API-powered tools and utilities by OpenKee." />
+    <meta property="og:title" content="OpenKee Tools" />
+    <meta property="og:description" content="API-powered tools and utilities." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://openkee.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <script>
+      ;(function () {
+        var t = null
+        try {
+          t = localStorage.getItem('openkee-theme')
+        } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-MEeOlPtn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/runtime-dom.esm-bundler-qyctyh0U.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Da1pXLoF.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
