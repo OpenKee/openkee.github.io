@@ -110,6 +110,26 @@ export const PROJECTS = [
       zh: '浏览 Hacker News 热门、问答、分享与招聘。',
     },
   },
+  {
+    name: 'Oil Price',
+    nameZh: '油价查询',
+    type: 'tool',
+    typeClass: 'tool',
+    desc: {
+      en: 'Fuel prices for all 31 provinces, with a fuel cost calculator.',
+      zh: '全国 31 省油价查询，附带加油费用计算器。',
+    },
+  },
+  {
+    name: 'Express Tracking',
+    nameZh: '快递查询',
+    type: 'tool',
+    typeClass: 'tool',
+    desc: {
+      en: 'Track parcels with automatic carrier detection and a live timeline.',
+      zh: '输入运单号自动识别快递公司，查询物流状态与轨迹。',
+    },
+  },
 ]
 
 export function slugify(name) {
