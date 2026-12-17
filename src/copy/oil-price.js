@@ -19,6 +19,7 @@ export default {
     sourceFallback: 'Offline fallback data',
     fallbackNote:
       'The live API is unavailable, so this is the verified Guangdong fallback price. No offline data is available for other provinces.',
+      quotaExceeded: 'The free API's anonymous daily quota (5 calls) has been used up. Please try again tomorrow.','
     error: 'The fuel-price service is unavailable. Please try again later.',
     retry: 'Retry',
     updateDate: 'Data date',
@@ -52,6 +53,7 @@ export default {
     sourceFallback: '离线备用数据',
     fallbackNote: '实时接口暂不可用，显示的是已验证的广东备用价格，其他省份暂无离线数据。',
     error: '油价接口暂不可用，请稍后重试。',
+    quotaExceeded: '免费接口今日匿名调用额度已用完（每日 5 次），请明日再试。',
     retry: '重试',
     updateDate: '数据日期',
     nextAdjustment: '下次调价',

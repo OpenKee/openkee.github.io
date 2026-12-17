@@ -49,7 +49,7 @@ async function load() {
     source.value = response.source
   } else {
     result.value = null
-    error.value = t.value('error')
+    error.value = response.error === 'quota-exceeded' ? t.value('quotaExceeded') : t.value('error')
   }
 }
 

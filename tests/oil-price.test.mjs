@@ -79,6 +79,19 @@ test('接口可用时返回实时数据，失败时广东用已验证的备用�
   assert.equal(getFallbackOilPrice('北京'), null)
 })
 
+test('接口返回 4030 额度用完时，北京返回 quota-exceeded广东用备用价格', async () => {
+  const quota = async () => ({
+    ok: true,
+    json: async () => ({ code: 4030, msg: 'quota exceeded', data: { limit_daily: 5, used: 7, need_key: 1 } }),
+  })
+  const beijing = await fetchOilPrice('北京', quota)
+  assert.equal(beijing.ok, false)
+  assert.equal(beijing.error, 'quota-exceeded')
+  const guangdong = await fetchOilPrice('广东', quota)
+  assert.equal(guangdong.ok, true)
+  assert.equal(guangdong.source, 'fallback')
+})
+
 test('加油费用计算：按升数算金额、按金额算升数', () => {
   assert.equal(calculateFuelCost(8.04, 40), 321.6)
   assert.equal(calculateFuelLiters(8.04, 321.6), 40)
