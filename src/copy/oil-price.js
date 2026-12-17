@@ -2,8 +2,7 @@ export default {
   en: {
     eyebrow: 'Daily tools',
     title: 'Fuel Prices',
-    description:
-      "Today's 92#, 95#, 98# petrol and 0# diesel prices for all 31 provinces in China.",
+    description: "Today's 92#, 95#, 98# petrol and 0# diesel prices for all 31 provinces in China.",
     province: 'Province',
     grade: 'Fuel grade',
     modeLiters: 'Cost by litres',

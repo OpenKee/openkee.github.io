@@ -37,10 +37,7 @@ test('油价覆盖全国 31 个省（自治区、直辖市）', () => {
 })
 
 test('油价接口地址按省份编码', () => {
-  assert.equal(
-    buildOilPriceUrl('广东'),
-    'https://v1.apizero.cn/api/oil-price?province=%E5%B9%BF%E4%B8%9C',
-  )
+  assert.equal(buildOilPriceUrl('广东'), 'https://v1.apizero.cn/api/oil-price?province=%E5%B9%BF%E4%B8%9C')
 })
 
 test('解析油价接口返回的四种油号价格与调价信息', () => {

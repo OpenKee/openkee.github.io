@@ -73,30 +73,24 @@ test('快递100 查询地址与官网查询地址包含运单号', () => {
 })
 
 test('查询成功返回轨迹；跨域拦截如实返回 cors-blocked，不编造轨迹', async () => {
-  const okResult = await fetchExpressTracking(
-    { carrierCode: 'shunfeng', number: 'SF1234567890123' },
-    async () => ({ ok: true, json: async () => SAMPLE_RESPONSE }),
-  )
+  const okResult = await fetchExpressTracking({ carrierCode: 'shunfeng', number: 'SF1234567890123' }, async () => ({
+    ok: true,
+    json: async () => SAMPLE_RESPONSE,
+  }))
   assert.equal(okResult.ok, true)
   assert.equal(okResult.data.stateLabel, '已签收')
 
-  const corsResult = await fetchExpressTracking(
-    { carrierCode: 'shunfeng', number: 'SF1234567890123' },
-    async () => {
-      throw new TypeError('Failed to fetch')
-    },
-  )
+  const corsResult = await fetchExpressTracking({ carrierCode: 'shunfeng', number: 'SF1234567890123' }, async () => {
+    throw new TypeError('Failed to fetch')
+  })
   assert.equal(corsResult.ok, false)
   assert.equal(corsResult.error, 'cors-blocked')
   assert.equal(corsResult.data, null)
 
-  const notFound = await fetchExpressTracking(
-    { carrierCode: 'shunfeng', number: 'SF1234567890123' },
-    async () => ({
-      ok: true,
-      json: async () => ({ message: '查无结果', state: '0', status: '201', data: [] }),
-    }),
-  )
+  const notFound = await fetchExpressTracking({ carrierCode: 'shunfeng', number: 'SF1234567890123' }, async () => ({
+    ok: true,
+    json: async () => ({ message: '查无结果', state: '0', status: '201', data: [] }),
+  }))
   assert.equal(notFound.ok, false)
   assert.equal(notFound.error, 'not-found')
 })

@@ -1,15 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { Search } from '@lucide/vue'
-import {
-  UiButton,
-  UiCard,
-  UiField,
-  UiInput,
-  UiPage,
-  UiPageHead,
-  UiSelect,
-} from '../components/ui/index.js'
+import { UiButton, UiCard, UiField, UiInput, UiPage, UiPageHead, UiSelect } from '../components/ui/index.js'
 import { useT } from '../i18n.js'
 import copy from '../copy/express-tracking.js'
 import {
@@ -40,9 +32,7 @@ const carrierOptions = computed(() => [
   { value: '', label: t.value('carrierAuto') },
   ...CARRIERS.map((item) => ({ value: item.code, label: item.name })),
 ])
-const showPhoneTailHint = computed(
-  () => effectiveCarrier.value && needsPhoneTail(effectiveCarrier.value.code),
-)
+const showPhoneTailHint = computed(() => effectiveCarrier.value && needsPhoneTail(effectiveCarrier.value.code))
 const officialUrl = computed(() => {
   const number = normalizeTrackingNumber(trackingNumber.value)
   if (!number) return ''

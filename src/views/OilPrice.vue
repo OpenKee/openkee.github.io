@@ -1,24 +1,10 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { RefreshCw } from '@lucide/vue'
-import {
-  UiButton,
-  UiCard,
-  UiField,
-  UiInput,
-  UiPage,
-  UiPageHead,
-  UiSelect,
-} from '../components/ui/index.js'
+import { UiButton, UiCard, UiField, UiInput, UiPage, UiPageHead, UiSelect } from '../components/ui/index.js'
 import { useT } from '../i18n.js'
 import copy from '../copy/oil-price.js'
-import {
-  OIL_GRADES,
-  PROVINCES,
-  calculateFuelCost,
-  calculateFuelLiters,
-  fetchOilPrice,
-} from '../lib/oil-price.js'
+import { OIL_GRADES, PROVINCES, calculateFuelCost, calculateFuelLiters, fetchOilPrice } from '../lib/oil-price.js'
 
 const t = useT(copy)
 
@@ -31,12 +17,8 @@ const error = ref('')
 const result = ref(null)
 const source = ref('live')
 
-const provinceOptions = computed(() =>
-  PROVINCES.map((name) => ({ value: name, label: name })),
-)
-const gradeOptions = computed(() =>
-  OIL_GRADES.map((item) => ({ value: item.key, label: item.label })),
-)
+const provinceOptions = computed(() => PROVINCES.map((name) => ({ value: name, label: name })))
+const gradeOptions = computed(() => OIL_GRADES.map((item) => ({ value: item.key, label: item.label })))
 const modeOptions = computed(() => [
   { value: 'liters', label: t.value('modeLiters') },
   { value: 'money', label: t.value('modeMoney') },
@@ -54,9 +36,7 @@ const calcResult = computed(() => {
     return cost === null ? null : { label: t.value('costIs'), value: `${cost.toFixed(2)} ${t.value('moneyUnit')}` }
   }
   const litres = calculateFuelLiters(selectedPrice.value, amount.value)
-  return litres === null
-    ? null
-    : { label: t.value('litresIs'), value: `${litres.toFixed(2)} ${t.value('litresUnit')}` }
+  return litres === null ? null : { label: t.value('litresIs'), value: `${litres.toFixed(2)} ${t.value('litresUnit')}` }
 })
 
 async function load() {

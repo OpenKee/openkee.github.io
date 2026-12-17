@@ -96,18 +96,13 @@ export function parseKuaidi100Response(json, carrierCode, number) {
   }
 }
 
-export async function fetchExpressTracking(
-  { carrierCode, number, phoneTail },
-  fetchImpl = fetch,
-) {
+export async function fetchExpressTracking({ carrierCode, number, phoneTail }, fetchImpl = fetch) {
   const cleanNumber = normalizeTrackingNumber(number)
   if (!cleanNumber || !carrierCode) {
     return { ok: false, data: null, error: 'missing-input' }
   }
   try {
-    const response = await fetchImpl(
-      buildKuaidi100QueryUrl({ carrierCode, number: cleanNumber, phoneTail }),
-    )
+    const response = await fetchImpl(buildKuaidi100QueryUrl({ carrierCode, number: cleanNumber, phoneTail }))
     if (!response.ok) return { ok: false, data: null, error: 'api-error' }
     const parsed = parseKuaidi100Response(await response.json(), carrierCode, cleanNumber)
     if (!parsed) return { ok: false, data: null, error: 'api-error' }
