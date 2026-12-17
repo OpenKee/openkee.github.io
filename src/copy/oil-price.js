@@ -19,7 +19,7 @@ export default {
     sourceFallback: 'Offline fallback data',
     fallbackNote:
       'The live API is unavailable, so this is the verified Guangdong fallback price. No offline data is available for other provinces.',
-      quotaExceeded: 'The free API's anonymous daily quota (5 calls) has been used up. Please try again tomorrow.','
+    quotaExceeded: 'The anonymous daily quota of the free API (5 calls) has been used up. Please try again tomorrow.',
     error: 'The fuel-price service is unavailable. Please try again later.',
     retry: 'Retry',
     updateDate: 'Data date',
