@@ -36,14 +36,9 @@ const dnsMs = ref(0)
 const httpInfo = ref(null)
 const httpError = ref('')
 const httpMs = ref(0)
-const sslCerts = ref([])
-const sslError = ref('')
-const sslMs = ref(0)
 const ptr = ref([])
 const rdap = ref(null)
 const rdapError = ref('')
-const httpHeaders = ref(null)
-const httpHeadersError = ref('')
 const totalMs = ref(0)
 const isDomain = ref(false)
 const copied = ref(false)
@@ -84,22 +79,18 @@ async function copyResults() {
     reverseDns: ptr.value,
     dns: dnsRecords.value,
     rdap: rdap.value,
-    http: { reachability: httpInfo.value, headers: httpHeaders.value },
-    ssl: sslCerts.value,
+    http: { reachability: httpInfo.value },
     latency: {
       geo: geoMs.value,
       dns: dnsMs.value,
       http: httpMs.value,
-      ssl: sslMs.value,
       total: totalMs.value,
     },
     errors: {
       geo: geoError.value,
       dns: dnsError.value,
       http: httpError.value,
-      ssl: sslError.value,
       rdap: rdapError.value,
-      headers: httpHeadersError.value,
     },
   }
   try {
@@ -133,11 +124,6 @@ const riskFlags = computed(() => {
   return [r.vpn && 'VPN', r.tor && 'Tor', r.proxy && 'Proxy', r.datacenter && 'Datacenter'].filter(Boolean)
 })
 
-const sslLabsUrl = computed(() => {
-  const host = target.value
-  return host ? `https://www.ssllabs.com/ssltest/analyze.html?d=${encodeURIComponent(host)}&hideResults=on` : ''
-})
-
 const hasRdapData = computed(() => {
   const r = rdap.value
   return !!r && !!(r.registrar || r.created || r.expires || r.updated || r.status?.length || r.nameservers?.length)
@@ -149,7 +135,6 @@ const latencyItems = computed(() => {
     items.push(
       { label: t.value('dnsLookup'), value: dnsMs.value, cls: latClass(dnsMs.value) },
       { label: t.value('httpFetch'), value: httpMs.value, cls: latClass(httpMs.value) },
-      { label: t.value('sslFetch'), value: sslMs.value, cls: latClass(sslMs.value) },
       { label: t.value('total'), value: totalMs.value, cls: latClass(totalMs.value) },
     )
   }
@@ -215,14 +200,6 @@ function rdapStatusLabel(status) {
     .pop()
     .replace(/#/g, ' ')
     .trim()
-}
-
-function sslIssuer(c) {
-  return c.issuer?.split('CN=')[1] || c.issuer || '—'
-}
-
-function sslDateShort(s) {
-  return s?.slice(0, 10) || '—'
 }
 
 async function geoLookup(ip) {
@@ -370,42 +347,6 @@ async function rdapLookup(domain) {
   return { ms: Math.round(performance.now() - start), error: t.value('rdapUnavailable'), data: null }
 }
 
-async function fetchHttpHeaders(domain) {
-  const start = performance.now()
-  try {
-    const r = await fetch(`https://api.hackertarget.com/httpheaders/?q=${encodeURIComponent('https://' + domain)}`, {
-      signal: AbortSignal.timeout(10000),
-    })
-    const text = await r.text()
-    if (!r.ok || /^error\b/i.test(text.trim())) throw new Error('headers unavailable')
-    const lines = text
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter(Boolean)
-    const statusLine = lines.shift() || ''
-    const headers = lines
-      .map((line) => {
-        const idx = line.indexOf(':')
-        if (idx <= 0) return null
-        return { name: line.slice(0, idx).trim(), value: line.slice(idx + 1).trim() }
-      })
-      .filter(Boolean)
-    return {
-      statusLine,
-      headers,
-      ms: Math.round(performance.now() - start),
-      error: '',
-    }
-  } catch (e) {
-    return {
-      statusLine: '',
-      headers: [],
-      ms: Math.round(performance.now() - start),
-      error: t.value('httpHeadersUnavailable'),
-    }
-  }
-}
-
 async function dnsLookup(domain) {
   const start = performance.now()
   const types = ['A', 'AAAA', 'CNAME', 'MX', 'TXT', 'NS', 'SOA', 'CAA']
@@ -459,31 +400,6 @@ async function checkReachability(domain) {
   }
 }
 
-async function fetchSSL(domain) {
-  const start = performance.now()
-  try {
-    const certs = await fetchJSON(`https://crt.sh/?q=${encodeURIComponent(domain)}&output=json`, { timeout: 10000 })
-    if (!Array.isArray(certs)) throw new Error('bad response')
-    return {
-      ms: Math.round(performance.now() - start),
-      error: '',
-      certs: certs.slice(0, 5).map((c) => ({
-        name: c.common_name,
-        issuer: c.issuer_name,
-        issued: c.not_before,
-        expires: c.not_after,
-        id: c.id,
-      })),
-    }
-  } catch (e) {
-    return {
-      ms: Math.round(performance.now() - start),
-      error: t.value('sslUnavailable'),
-      certs: [],
-    }
-  }
-}
-
 async function lookup(value) {
   const seq = ++lookupSeq
   const parsed = parseTarget(value)
@@ -511,14 +427,9 @@ async function lookup(value) {
   httpInfo.value = null
   httpError.value = ''
   httpMs.value = 0
-  sslCerts.value = []
-  sslError.value = ''
-  sslMs.value = 0
   ptr.value = []
   rdap.value = null
   rdapError.value = ''
-  httpHeaders.value = null
-  httpHeadersError.value = ''
   totalMs.value = 0
   statusClass.value = 'scanning'
   statusText.value = t.value('scanning')
@@ -536,13 +447,11 @@ async function lookup(value) {
       if (address) ip = address.values[0]?.value || targetValue
     }
 
-    const [geoResult, ptrResult, httpResult, sslResult, rdapResult, headersResult] = await Promise.all([
+    const [geoResult, ptrResult, httpResult, rdapResult] = await Promise.all([
       geoLookup(ip),
       ptrLookup(ip),
       domain ? checkReachability(targetValue) : Promise.resolve(null),
-      domain ? fetchSSL(targetValue) : Promise.resolve(null),
       domain ? rdapLookup(targetValue) : Promise.resolve(null),
-      domain ? fetchHttpHeaders(targetValue) : Promise.resolve(null),
     ])
     if (seq !== lookupSeq) return
 
@@ -556,18 +465,13 @@ async function lookup(value) {
     httpInfo.value = httpResult
     httpError.value = httpResult?.error || ''
     httpMs.value = httpResult?.ms || 0
-    sslCerts.value = sslResult?.certs || []
-    sslError.value = sslResult?.error || ''
-    sslMs.value = sslResult?.ms || 0
     rdap.value = rdapResult?.data || null
     rdapError.value = rdapResult?.error || ''
-    httpHeaders.value = headersResult?.headers?.length ? headersResult : null
-    httpHeadersError.value = headersResult?.error || ''
     totalMs.value = Math.round(performance.now() - started)
     showResults.value = true
 
-    const errors = [geoError.value, dnsError.value, httpError.value, sslError.value].filter(Boolean)
-    const hasData = !!geo.value || dnsRecords.value.length > 0 || !!httpInfo.value?.ok || sslCerts.value.length > 0
+    const errors = [geoError.value, dnsError.value, httpError.value].filter(Boolean)
+    const hasData = !!geo.value || dnsRecords.value.length > 0 || !!httpInfo.value?.ok
     if (!hasData) {
       statusClass.value = 'error'
       statusText.value = t.value('lookupFailed')
@@ -614,9 +518,7 @@ onBeforeUnmount(() => {
       { name: 'ipquery.io', url: 'https://ipquery.io/' },
       { name: 'ipinfo.io', url: 'https://ipinfo.io/' },
       { name: 'AliDNS DoH', url: 'https://www.alidns.com/' },
-      { name: 'crt.sh', url: 'https://crt.sh/' },
       { name: 'RDAP', url: 'https://rdap.net/' },
-      { name: 'HackerTarget', url: 'https://hackertarget.com/' },
     ]"
   >
     <section class="search-bar">
@@ -823,35 +725,6 @@ onBeforeUnmount(() => {
           </div>
           <p class="card-note">{{ t('httpOpaque') }}</p>
         </template>
-        <details v-if="httpHeaders?.headers.length" class="headers-details">
-          <summary>{{ t('headers') }} ({{ httpHeaders.headers.length }})</summary>
-          <div class="headers-status">{{ httpHeaders.statusLine }}</div>
-          <div class="headers-list">
-            <div v-for="(h, i) in httpHeaders.headers" :key="i" class="header-row">
-              <span class="header-name">{{ h.name }}</span>
-              <span class="header-value">{{ h.value }}</span>
-            </div>
-          </div>
-          <p class="card-note">{{ t('headersSource') }}</p>
-        </details>
-        <p v-else-if="httpHeadersError" class="card-note">{{ httpHeadersError }}</p>
-      </UiCard>
-
-      <UiCard v-if="isDomain" :label="t('sslCerts')">
-        <UiErrorState v-if="sslError" :message="sslError" retry-label="" />
-        <p v-else-if="!sslCerts.length" class="dns-empty">{{ t('noData') }}</p>
-        <div v-else class="ssl-body">
-          <div v-for="c in sslCerts" :key="c.id" class="ssl-item">
-            <div class="ssl-name">{{ c.name }}</div>
-            <div class="ssl-meta">
-              {{ t('issuer') }}: {{ sslIssuer(c) }}<br />
-              {{ t('issued') }}: {{ sslDateShort(c.issued) }} · {{ t('expires') }}: {{ sslDateShort(c.expires) }}
-            </div>
-          </div>
-        </div>
-        <a v-if="sslLabsUrl" class="card-link" :href="sslLabsUrl" target="_blank" rel="noreferrer"
-          >{{ t('sslReport') }} ↗</a
-        >
       </UiCard>
     </div>
   </UiPage>
@@ -920,54 +793,6 @@ onBeforeUnmount(() => {
   color: var(--ok-muted);
   font-size: 0.72rem;
   line-height: 1.5;
-}
-
-.card-link {
-  display: inline-block;
-  font-size: 0.76rem;
-}
-
-.headers-details {
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--ok-line);
-}
-
-.headers-details summary {
-  color: var(--ok-accent);
-  font-size: 0.76rem;
-  cursor: pointer;
-}
-
-.headers-status {
-  margin-top: 0.4rem;
-  font-family: var(--ok-mono);
-  font-size: 0.76rem;
-}
-
-.headers-list {
-  display: grid;
-  gap: 0.2rem;
-  margin-top: 0.3rem;
-}
-
-.header-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 180px) 1fr;
-  gap: 0.5rem;
-  padding: 0.2rem 0;
-  border-bottom: 1px solid var(--ok-line);
-  font-size: 0.72rem;
-}
-
-.header-name {
-  color: var(--ok-muted);
-  font-family: var(--ok-mono);
-  word-break: break-all;
-}
-
-.header-value {
-  font-family: var(--ok-mono);
-  word-break: break-all;
 }
 
 .geo-grid {
@@ -1091,28 +916,6 @@ onBeforeUnmount(() => {
 .kv-val {
   color: var(--ok-muted);
   word-break: break-all;
-}
-
-.ssl-body {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.ssl-item {
-  padding: 0.5rem;
-  border: 1px solid var(--ok-line);
-  font-size: 0.8rem;
-}
-
-.ssl-item .ssl-name {
-  margin-bottom: 0.2rem;
-  font-weight: 600;
-}
-
-.ssl-item .ssl-meta {
-  color: var(--ok-muted);
-  font-size: 0.74rem;
-  line-height: 1.5;
 }
 
 @media (max-width: 720px) {

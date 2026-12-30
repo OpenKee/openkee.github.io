@@ -5,7 +5,6 @@ import { i18nState } from '../i18n.js'
 import { useGithubToken } from '../lib/github-auth.js'
 import TrendingAtlas from './TrendingAtlas.vue'
 import RepoScope from './RepoScope.vue'
-import TechStackAdvisor from './TechStackAdvisor.vue'
 import RepoDeepDive from './RepoDeepDive.vue'
 import { useUrlTab } from '../lib/use-url-tab.js'
 
@@ -26,15 +25,6 @@ const TABS = [
     desc: {
       en: 'Public repositories and language breakdown for a GitHub user.',
       zh: '查看 GitHub 用户的公开仓库与语言分布。',
-    },
-  },
-  {
-    key: 'advisor',
-    comp: TechStackAdvisor,
-    label: { en: 'Libraries', zh: '库搜索' },
-    desc: {
-      en: 'Search repositories and compare stars, forks, issues, language, and last update.',
-      zh: '搜索仓库并对比星标、Fork、议题、语言与更新时间。',
     },
   },
   {
@@ -76,7 +66,7 @@ const tokenCopy = {
     notConfigured: '未配置',
     save: '保存',
     clear: '清除',
-    hint: '四个 tab 共用，仅保存在本机浏览器。',
+    hint: '三个 tab 共用，仅保存在本机浏览器。',
   },
 }
 const tokenText = computed(() => tokenCopy[i18nState.lang === 'zh' ? 'zh' : 'en'])

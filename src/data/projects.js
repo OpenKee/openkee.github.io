@@ -49,16 +49,6 @@ export const PROJECTS = [
     },
   },
   {
-    name: 'Radio Atlas',
-    nameZh: '全球电台',
-    type: 'media',
-    typeClass: 'media',
-    desc: {
-      en: 'Discover global radio stations by region, tag, and language.',
-      zh: '按地区、风格和语言搜索全球电台。',
-    },
-  },
-  {
     name: 'Time & Leave',
     nameZh: '时间与假期',
     type: 'tool',
@@ -76,58 +66,6 @@ export const PROJECTS = [
     desc: {
       en: 'Markdown editing, QR code generation, and password tools.',
       zh: 'Markdown 编辑、二维码生成与密码工具。',
-    },
-  },
-  {
-    name: 'Food & Drinks',
-    nameZh: '美食与调酒',
-    slug: 'food',
-    type: 'food',
-    typeClass: 'food',
-    desc: {
-      en: 'Browse recipes and cocktail recipes in one tabbed app.',
-      zh: '全球食谱与鸡尾酒配方，一个应用分栏呈现。',
-    },
-  },
-  {
-    name: 'Meme Forge',
-    nameZh: '梗图工坊',
-    type: 'fun',
-    typeClass: 'fun',
-    desc: {
-      en: 'Browse random Reddit memes by subreddit or fully at random.',
-      zh: '按版块浏览 Reddit 梗图，也可完全随机。',
-    },
-  },
-  {
-    name: 'HN Reader',
-    nameZh: 'HN 阅读器',
-    slug: 'hn-reader',
-    type: 'data',
-    typeClass: 'data',
-    desc: {
-      en: 'Read Hacker News top stories, Ask HN, Show HN, and jobs.',
-      zh: '浏览 Hacker News 热门、问答、分享与招聘。',
-    },
-  },
-  {
-    name: 'Oil Price',
-    nameZh: '油价查询',
-    type: 'tool',
-    typeClass: 'tool',
-    desc: {
-      en: 'Fuel prices for all 31 provinces, with a fuel cost calculator.',
-      zh: '全国 31 省油价查询，附带加油费用计算器。',
-    },
-  },
-  {
-    name: 'Express Tracking',
-    nameZh: '快递查询',
-    type: 'tool',
-    typeClass: 'tool',
-    desc: {
-      en: 'Track parcels with automatic carrier detection and a live timeline.',
-      zh: '输入运单号自动识别快递公司，查询物流状态与轨迹。',
     },
   },
 ]

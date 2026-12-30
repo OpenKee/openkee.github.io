@@ -28,10 +28,7 @@ const badgeVariant = {
   space: 'accent',
   data: 'neutral',
   finance: 'up',
-  media: 'accent',
   tool: 'neutral',
-  food: 'warn',
-  fun: 'warn',
 }
 
 const PROBE_STALE = 30 * 60 * 1000

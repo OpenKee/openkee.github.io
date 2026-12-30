@@ -4,19 +4,13 @@
 
 ## 工具
 
-- **Repo Lens** — 仓库分析台：趋势 / 用户 / 库搜索 / 仓库详情
+- **Repo Lens** — 仓库分析台：趋势 / 用户 / 仓库详情
 - **Space Now** — 此刻太空：实时概览 / 今晚观星 / 极光预报 / 空间站追踪 / 发射日程 / 地震地图 / 火星天气
 - **Rate Board** — 汇率、加密行情与资产快照
 - **Atlas Info** — 国家百科
-- **Node Atlas** — 节点情报
+- **Node Atlas** — 节点情报：IP、DNS、注册信息、延迟与可达性
 - **Time & Leave** — 时间与假期：跨时区会议规划 / 假期与请假优化
-- **Radio Atlas** — 全球电台
-- **Food & Drinks** — 美食与调酒：食谱 / 鸡尾酒
-- **HN Reader** — HN 阅读器
 - **Dev Tools** — 开发者工具：Markdown 工作室、二维码工坊与密码保险箱
-- **Meme Forge** — 梗图工坊
-- **Oil Price** — 油价查询：全国 31 省汽油柴油价格与加油费用计算器
-- **Express Tracking** — 快递查询：运单号自动识别快递公司，查询物流状态与轨迹。
 
 API 探针不再单独占首页卡片，从首页顶栏的 API 状态入口打开。各工具共享数据层与组件，也保留独立访问入口。支持深浅色模式与中英双语。
 
@@ -47,7 +41,7 @@ Node 20.19+ 或 22.13+（见`package.json`的`engines`）。
 - `tests/` — 纯逻辑单测（Node test runner）
 - `ui-tests/` — Vue 组件测试（Vitest + @vue/test-utils）
 
-融合应用（Space Now / Repo Lens / Food & Drinks / Time & Leave）把多个子页面作为标签展示，子页面自身不再带全屏外壳：外壳只由融合页面提供，子页面只负责内容区。
+融合应用（Space Now / Repo Lens / Time & Leave）把多个子页面作为标签展示，子页面自身不再带全屏外壳：外壳只由融合页面提供，子页面只负责内容区。
 
 ## 测试与 CI
 
